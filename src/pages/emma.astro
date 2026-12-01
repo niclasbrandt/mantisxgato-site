@@ -1,0 +1,38 @@
+---
+import Person from '../layouts/Person.astro';
+import { PEOPLE } from '../config';
+---
+
+<Person
+  namn="Emma Ridderstad"
+  roll="Entreprenör, strategisk rådgivare och företagsledare"
+  huvud="\OO/"
+  bild="/img/emma.jpg"
+  alt="Porträtt av Emma Ridderstad"
+  email={PEOPLE.emma.email}
+  linkedin={PEOPLE.emma.linkedin}
+  annan={{ namn: 'Helena', href: '/helena' }}
+>
+  <p>
+    Emma Ridderstad är entreprenör, strategisk rådgivare och erfaren företagsledare med en gedigen bakgrund inom att
+    bygga bolag, utveckla nya marknader och omsätta teknikskiften i kommersiella möjligheter.
+  </p>
+  <p>
+    Hennes karriär sträcker sig över flera stora teknikskiften, från mediebranschens digitalisering till immersiv
+    teknik och artificiell intelligens. Hon byggde och ledde mediekoncernen Modern Women Media och grundade Warpin, ett
+    prisbelönt mjukvarubolag som utvecklat lösningar för globala varumärken som Disney, Ferrari, H&amp;M och IKEA. Som
+    VD för Fondia Sverige och medlem i koncernledningen tog hon med sig sitt entreprenöriella perspektiv in i
+    juristbranschen, där hon också var med och grundade en satsning på nya affärsmodeller och tjänsteerbjudanden.
+  </p>
+  <p>
+    Emma kombinerar praktisk erfarenhet av företagsledning, kommersiell strategi, entreprenörskap och intraprenörskap
+    med ett systemorienterat sätt att tänka. Hon fokuserar på hur teknikskiften förändrar förutsättningarna för
+    värdeskapande, förflyttar flaskhalsar och utmanar etablerade affärsmodeller, med förståelse för samspelet mellan
+    teknik, ekonomi, mänskligt beteende och organisation.
+  </p>
+  <p>
+    Idag arbetar hon med företagsledningar kring strategisk riktning, nya affärsmöjligheter och hur organisationer kan
+    höja kvaliteten i sina beslut i tider av teknologisk och strukturell förändring.
+  </p>
+  <p>Emma är även styrelseledamot, publicerad skribent och internationell föreläsare, bland annat på TEDx.</p>
+</Person>

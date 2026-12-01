@@ -1,38 +1,73 @@
 ---
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Logo from '../components/Logo.astro';
 import Terminal from '../components/Terminal.astro';
-import { SITE } from '../config';
+import { SITE, PEOPLE } from '../config';
 
-const perspektiv = [
+const fragor = [
   {
     nr: '01',
-    namn: 'strategi',
-    rubrik: 'Vart ska vi, och varför?',
-    text: 'Om att fatta beslut när tekniken rör sig snabbare än organisationen. Hur ledningsgrupper prioriterar, tar risker med öppna ögon och gör tekniska satsningar till affär.',
-    amnen: ['AI i ledningsgruppen', 'Digital strategi som går att genomföra', 'Risk som konkurrensfördel'],
+    tagg: 'strategi',
+    rubrik: 'Vad förändras?',
+    text: 'Vilka nya behov och möjligheter uppstår, och vilka gamla antaganden håller inte längre?',
   },
   {
     nr: '02',
-    namn: 'teknik',
-    rubrik: 'Vad går faktiskt att göra?',
-    text: 'Ny teknik förklarad utan säljsnack. Vad AI, data och automatisering klarar i dag, var gränserna går och vad det betyder för den som ska använda det på måndag.',
-    amnen: ['Generativ AI utan hype', 'Data som tillgång och belastning', 'Att bygga, köpa eller vänta'],
+    tagg: 'beslut',
+    rubrik: 'Vad är värt att göra?',
+    text: 'Hur avgör vi vad som ger störst nytta, vad vi måste värna och vilka följder ett beslut får?',
   },
   {
     nr: '03',
-    namn: 'juridik',
-    rubrik: 'Vad får vi göra?',
-    text: 'Regelverken som formar tekniken, på ett språk som går att förstå. Juridik som ett verktyg för att våga, inte bara en lista över vad som är förbjudet.',
-    amnen: ['AI-förordningen i praktiken', 'GDPR och dataflöden', 'Avtal, ansvar och immaterialrätt'],
+    tagg: 'juridik och styrning',
+    rubrik: 'Hur gör vi det möjligt?',
+    text: 'Mandat, principer och arbetssätt som låter organisationen utvecklas utan att tappa ansvar och kontroll.',
   },
 ];
 
+const amnen = [
+  { titel: 'När AI gör mer möjligt – vad är egentligen värt att göra?', text: 'Huvudföreläsningen. Om värdeskapande och klokare prioriteringar.', huvud: true },
+  { titel: 'Bortom produktivitet – var skapas värdet nu?', text: 'Nya behov, tjänster och affärsmodeller.' },
+  { titel: 'Vad får vi inte optimera bort?', text: 'Kvalitet, tillit, rättvisa och mänskligt omdöme.' },
+  { titel: 'Fler svar, bättre beslut?', text: 'Antaganden, systemeffekter och beslut som håller.' },
+  { titel: 'Ramar som gör utveckling möjlig', text: 'Juridik och styrning som skapar utrymme i stället för att bromsa.' },
+  { titel: 'AI på egna villkor – kontroll och handlingsfrihet', text: 'Data, leverantörer, säkerhet och att köpa, bygga eller samarbeta.' },
+  { titel: 'Ny teknik, gamla organisationer', text: 'Varför en lyckad pilot inte alltid ger en bättre verksamhet.' },
+  { titel: 'När AI börjar agera – vem har ansvaret?', text: 'Mandat, uppföljning och var människan behövs.' },
+];
+
+const effekt = [
+  { rubrik: 'Se nya möjligheter.', text: 'Var AI kan ge mer än tidsbesparingar: bättre tjänster, högre kvalitet, klokare resursanvändning.' },
+  { rubrik: 'Pröva besluten.', text: 'Synliggöra antaganden, jämföra alternativ och se följderna innan idéer blir stora investeringar.' },
+  { rubrik: 'Skapa handlingsutrymme med ansvar.', text: 'Principer, mandat och styrning som gör utveckling möjlig.' },
+];
+
 const format = [
-  { namn: 'Föreläsning', tid: '30–60 min', text: 'Inspiration och överblick för konferenser, kickoffer och frukostmöten.' },
-  { namn: 'Workshop', tid: '2–4 h', text: 'Vi jobbar med er egen verksamhet och landar i konkreta nästa steg.' },
-  { namn: 'Moderering', tid: 'efter behov', text: 'Panelsamtal och konferenser som håller tråden mellan juridik, teknik och affär.' },
-  { namn: 'Utbildning', tid: 'halv–heldag', text: 'Fördjupning för ledningsgrupper, styrelser och team.' },
+  { namn: 'Grundföreläsning', tid: '45–60 min', text: 'För konferenser, ledningsgrupper och verksamhetsdagar.' },
+  { namn: 'Workshop', tid: '2–4 h', text: 'Utgår från era egna vägval. Slutar i konkreta nästa steg.' },
+  { namn: 'Fördjupning', tid: 'halv- eller heldag', text: 'Seminarium för ledning, styrelse och team.' },
+  { namn: 'Moderering', tid: 'efter behov', text: 'Paneler och samtal där affär, teknik och juridik möts.' },
+];
+
+const personer = [
+  {
+    namn: 'Emma Ridderstad',
+    huvud: '\\OO/',
+    text: 'Entreprenör, strategisk rådgivare och företagsledare. Har byggt och lett bolag genom flera teknikskiften, från digital media till immersiv teknik och AI.',
+    href: '/emma',
+    lank: 'Läs mer om Emma',
+    linkedin: PEOPLE.emma.linkedin,
+  },
+  {
+    namn: 'Helena Brandt',
+    huvud: '(=^.^=)',
+    text: 'Jurist i gränslandet mellan juridik, teknik och affär. Omsätter krav på styrning, avtal, data och säkerhet till praktiska vägval.',
+    href: '/helena',
+    lank: 'Läs mer om Helena',
+    linkedin: PEOPLE.helena.linkedin,
+  },
 ];
 ---
 
@@ -42,379 +77,365 @@ const format = [
   <main id="innehall">
     <!-- Hero -->
     <section class="wrap hero">
-      <div class="box hero-box" id="hero" title="Klappa djuren">
-        <pre aria-hidden="true"><span class="namebox">    MANTIS    <span class="pink">×</span>     GATO    </span>
-      <span class="mantis" data-who="mantis">\<span id="m-eyes">o_o</span>/</span>         <span class="pink" data-who="cat">/\_/\</span>
-       <span class="mantis" data-who="mantis"><span id="m-arms">)|(</span></span>         <span class="pink" data-who="cat">( <span id="eyes">o.o</span> )</span>
-       <span class="mantis" data-who="mantis">/ \</span>          <span class="pink" data-who="cat">&gt; ^ &lt;</span>
-
-  strategi · teknik · juridik<span class="cursor">_</span></pre>
-        <span class="say say-mantis" id="m-say" aria-hidden="true"></span>
-        <span class="say say-cat" id="meow" aria-hidden="true"></span>
+      <div class="hero-text">
+        <p class="label">C:\&gt; föreläsningar om AI, värde och ansvar</p>
+        <h1 class="pixel">Se nya möjligheter. Fatta bättre beslut. Skapa värde med ansvar.</h1>
+        <p class="lead">
+          Emma Ridderstad och Helena Brandt föreläser om hur företag och offentliga verksamheter kan skapa större
+          värde med AI – genom att upptäcka nya möjligheter, inte bara effektivisera det som redan finns.
+        </p>
+        <p>
+          Många investerar i AI men behåller samma arbetssätt, prioriteringar och mått. Då blir resultatet ofta en
+          snabbare version av i går.
+        </p>
+        <p class="actions">
+          <a class="btn" href="#kontakt">&gt; boka en föreläsning<span class="cursor">_</span></a>
+          <a class="more" href="#amnen">se ämnena →</a>
+        </p>
       </div>
-      <h1>Föreläsningar i gränslandet mellan juridik, teknik och strategi.</h1>
-      <p class="lead">
-        Vi hjälper organisationer att förstå vad ny teknik betyder för affären, vad lagen säger om den och hur
-        man fattar kloka beslut däremellan. Tydligt, roligt och utan krångel.
-      </p>
-      <p><a class="cta box" href="#kontakt">&gt; boka en föreläsning<span class="cursor">_</span></a></p>
-    </section>
-
-    <!-- Perspektiv -->
-    <section id="perspektiv" class="wrap section">
-      <p class="label">[1] Tre perspektiv</p>
-      <div class="grid three">
-        {
-          perspektiv.map((p) => (
-            <article class="box card">
-              <p class="card-head">
-                <span class="pink">[{p.nr}]</span> {p.namn}
-              </p>
-              <h2>{p.rubrik}</h2>
-              <p>{p.text}</p>
-              <ul class="topics">
-                {p.amnen.map((a) => <li>{a}</li>)}
-              </ul>
-            </article>
-          ))
-        }
+      <div class="hero-logo">
+        <Logo />
       </div>
     </section>
 
-    <!-- Terminal -->
-    <section id="terminal" class="wrap section">
-      <p class="label">[2] Prova själv</p>
-      <Terminal />
-    </section>
-
-    <!-- Format -->
-    <section id="format" class="wrap section">
-      <p class="label">[3] Format</p>
-      <div class="box table">
-        {
-          format.map((f) => (
-            <div class="row">
-              <h3>{f.namn}</h3>
-              <span class="tid">{f.tid}</span>
-              <p>{f.text}</p>
-            </div>
-          ))
-        }
-      </div>
-      <p class="note">Alla upplägg anpassas efter publik och tillfälle. På plats eller digitalt, på svenska eller engelska.</p>
-    </section>
-
-    <!-- Om -->
-    <section id="om" class="wrap section">
-      <p class="label">[4] Om oss</p>
-      <div class="grid two">
-        <div>
-          <h2>En mantis och en katt.</h2>
-          <p>
-            Mantis × Gato samlar tre perspektiv som sällan sitter vid samma bord. Vi översätter mellan jurister,
-            utvecklare och ledning, så att alla förstår varandra och kan gå vidare.
-          </p>
-          <p>
-            Vi tror att svåra frågor blir enklare när man ser dem från flera håll, och att en bra föreläsning ska
-            vara lika rolig som den är användbar.
-          </p>
-        </div>
-        <div class="box ascii-side" aria-hidden="true">
-          <pre>  strategi ─┐
-            │
-  teknik ───┼──<span class="pink">×</span>── beslut
-            │
-  juridik ──┘</pre>
+    <!-- [1] Tre frågor -->
+    <section id="fragor" class="section">
+      <div class="wrap">
+        <p class="label">[1] tre frågor</p>
+        <h2 class="pixel h2">Tre frågor vi tar med in i rummet.</h2>
+        <div class="grid three">
+          {
+            fragor.map((f) => (
+              <article class="card">
+                <p class="label">[{f.nr}] {f.tagg}</p>
+                <h3>{f.rubrik}</h3>
+                <p>{f.text}</p>
+              </article>
+            ))
+          }
         </div>
       </div>
     </section>
 
-    <!-- Kontakt -->
-    <section id="kontakt" class="wrap section">
-      <p class="label">[5] Kontakt</p>
-      <div class="box contact">
-        <h2>Ska vi prata?</h2>
-        <p>Berätta om ert event, er publik och vad ni vill att de ska gå därifrån med. Vi återkommer inom ett par dagar.</p>
-        <p class="mail"><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+    <!-- [2] Ämnen -->
+    <section id="amnen" class="section">
+      <div class="wrap">
+        <p class="label">[2] ämnen</p>
+        <h2 class="pixel h2">Åtta ämnen, en kärna.</h2>
+        <ol class="topics">
+          {
+            amnen.map((a, i) => (
+              <li>
+                <span class="nr">{String(i + 1).padStart(2, '0')}</span>
+                <span>
+                  <strong class={a.huvud ? 'mark' : undefined}>{a.titel}</strong>
+                  <br />
+                  <span class="small">{a.text}</span>
+                </span>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <!-- [3] Effekt -->
+    <section id="effekt" class="section">
+      <div class="wrap">
+        <p class="label">[3] effekt</p>
+        <h2 class="pixel h2">Det här tar publiken med sig.</h2>
+        <p class="flow" aria-hidden="true">
+          <span>[se]</span> ──&gt; <span>[pröva]</span> ──&gt; <span>[skapa]</span>
+        </p>
+        <div class="grid three">
+          {effekt.map((e) => <p><strong>{e.rubrik}</strong> {e.text}</p>)}
+        </div>
+      </div>
+    </section>
+
+    <!-- [4] Format -->
+    <section id="format" class="section">
+      <div class="wrap">
+        <p class="label">[4] format</p>
+        <h2 class="pixel h2">Från scen till workshop.</h2>
+        <div class="formats">
+          {
+            format.map((f) => (
+              <div>
+                <h3>{f.namn}</h3>
+                <p class="small tid">{f.tid}</p>
+                <p class="small">{f.text}</p>
+              </div>
+            ))
+          }
+        </div>
+        <p class="small note">På plats eller digitalt, på svenska eller engelska.</p>
+      </div>
+    </section>
+
+    <!-- [5] Terminal -->
+    <section id="terminal" class="section dark">
+      <div class="wrap">
+        <p class="label">[5] prova själv</p>
+        <h2 class="pixel h2">Skriv hjälp och tryck enter.</h2>
+        <Terminal />
+      </div>
+    </section>
+
+    <!-- [6] Om oss -->
+    <section id="om" class="section">
+      <div class="wrap">
+        <p class="label">[6] om oss</p>
+        <h2 class="pixel h2">En mantis och en katt.</h2>
+        <p class="intro">
+          Två perspektiv som utmanar varandra. Vi förenar affärsstrategi, teknik och juridik och visar hur nya
+          möjligheter blir hållbara lösningar, med ansvar och styrning från början. Allvar, igenkänning och humor.
+        </p>
+        <div class="grid two">
+          {
+            personer.map((p) => (
+              <article class="person">
+                <span class="head" aria-hidden="true">{p.huvud}</span>
+                <h3 class="pixel">{p.namn}</h3>
+                <p>{p.text}</p>
+                <p class="links">
+                  <a href={p.href}>{p.lank} →</a>
+                  <a href={p.linkedin}>LinkedIn →</a>
+                </p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- [7] Kontakt -->
+    <section id="kontakt" class="section">
+      <div class="wrap">
+        <p class="label">[7] kontakt</p>
+        <h2 class="pixel h2 big">Ska vi prata?</h2>
+        <p class="intro">
+          Berätta om ert event, er publik och vad ni vill att de tar med sig. Mejla någon av oss, så svarar vi inom ett
+          par dagar.
+        </p>
+        <div class="grid two contacts">
+          {
+            [
+              { ...PEOPLE.emma, huvud: '\\OO/' },
+              { ...PEOPLE.helena, huvud: '(=^.^=)' },
+            ].map((p) => (
+              <div class="contact">
+                <span class="head" aria-hidden="true">{p.huvud}</span>
+                <strong>{p.namn}</strong>
+                <a href={`mailto:${p.email}`}>{p.email}</a>
+                <a href={p.linkedin}>LinkedIn →</a>
+              </div>
+            ))
+          }
+        </div>
+        <p class="actions">
+          <a class="more" href={SITE.talare}>eller boka via Sveriges Talare →</a>
+        </p>
       </div>
     </section>
   </main>
 
-  <footer class="wrap">
-    <span class="badge box" aria-hidden="true"><span class="pink">(=^.^=)</span> MxG</span>
-    <p>© {new Date().getFullYear()} {SITE.name}<br />Inga kakor här. Katten åt upp dem.</p>
-  </footer>
+  <Footer />
 </Base>
 
 <style>
   .hero {
-    padding-top: 2rem;
-    padding-bottom: 4rem;
-  }
-  .hero-box {
-    position: relative;
-    cursor: pointer;
-    min-height: 300px;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
+    gap: 3.5rem;
+    padding-top: clamp(3rem, 8vw, 6rem);
+    padding-bottom: clamp(3rem, 8vw, 6rem);
+  }
+  .hero-text {
+    flex: 999 1 30rem;
+    min-width: 0;
+  }
+  .hero-logo {
+    flex: 1 1 18rem;
+    display: flex;
     justify-content: center;
-    padding: 2rem 1rem;
-    margin-bottom: 2.5rem;
-    overflow-x: auto;
-  }
-  .namebox {
-    display: inline-block;
-    border: 2px solid var(--ink);
-    padding: 0.55em 0.5ch;
-    margin-bottom: 0.6em;
-  }
-  .mantis {
-    font-weight: 600;
-  }
-  [data-who] {
-    cursor: pointer;
-  }
-  .hero-box {
-    user-select: none;
-    -webkit-user-select: none;
-    touch-action: manipulation;
-  }
-  .say {
-    position: absolute;
-    top: 1rem;
-    padding: 0.25rem 0.6rem;
-    border: var(--dash);
-    color: var(--pink);
-    font-weight: 600;
-    opacity: 0;
-    transform: translateY(6px);
-    transition: opacity 0.2s, transform 0.2s;
-    pointer-events: none;
-  }
-  .say-mantis {
-    left: 1.25rem;
-    color: var(--ink) !important;
-  }
-  .say-cat {
-    right: 1.25rem;
-  }
-  .say.show {
-    opacity: 1;
-    transform: none;
-  }
-  pre {
-    margin: 0;
-    font-family: var(--mono);
-    line-height: 1.25;
-    color: var(--ink);
-  }
-  .hero-box pre {
-    font-size: clamp(13px, 3.6vw, 24px);
+    padding: 2rem 0;
   }
   h1 {
-    font-size: clamp(1.5rem, 3.5vw, 2.25rem);
-    max-width: 38ch;
+    font-size: clamp(1.75rem, 4.2vw, 3.25rem);
+    line-height: 1.15;
+    margin-bottom: 1.25rem;
   }
   .lead {
-    font-size: 1.0625rem;
-    max-width: 62ch;
+    font-size: 1.125rem;
+    color: var(--ink);
+    max-width: 40rem;
   }
-  .cta {
-    display: inline-block;
-    padding: 0.75rem 1.25rem;
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    margin-top: 1.5rem;
+  }
+  .more {
     font-weight: 600;
-    text-decoration: none;
-    margin-top: 0.5rem;
-    transition: background 0.15s, color 0.15s;
-  }
-  .cta:active {
-    background: var(--ink);
-    color: var(--paper);
-  }
-  @media (hover: hover) {
-    .cta:hover {
-      background: var(--ink);
-      color: var(--paper);
-    }
+    padding: 0.75rem 0.25rem;
   }
 
   .section {
-    padding-top: 3rem;
-    padding-bottom: 3rem;
-  }
-  .grid {
-    display: grid;
-    gap: 1.5rem;
-  }
-  .three {
-    grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
-  }
-  .two {
-    grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
-    align-items: center;
-  }
-
-  .card {
-    padding: 1.5rem;
-  }
-  .card-head {
-    font-weight: 600;
-    color: var(--ink);
-    margin-bottom: 0.5rem;
-  }
-  .card h2 {
-    font-size: 1.25rem;
-  }
-  .topics {
-    list-style: none;
-    padding: 1rem 0 0;
-    margin: 0;
     border-top: var(--dash);
+    padding-top: clamp(3rem, 7vw, 5.5rem);
+    padding-bottom: clamp(3rem, 7vw, 5.5rem);
+  }
+  .h2 {
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    margin-bottom: 2rem;
+  }
+  .big {
+    font-size: clamp(1.75rem, 4vw, 3rem);
+  }
+  .intro {
+    max-width: 45rem;
+  }
+  .small {
     font-size: 0.875rem;
   }
-  .topics li::before {
-    content: '> ';
-    color: var(--pink);
+
+  .grid {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .three {
+    grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  }
+  .two {
+    grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+    margin-top: 2rem;
+  }
+  .card {
+    border: 1px solid var(--ink);
+    padding: 1.5rem;
+  }
+  .card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+  }
+  .card p:last-child {
+    margin: 0;
   }
 
-  .table .row {
-    display: grid;
-    grid-template-columns: 12rem 9rem 1fr;
-    gap: 1rem;
-    padding: 1.25rem 1.5rem;
-    align-items: baseline;
-  }
-  .table .row + .row {
-    border-top: var(--dash);
-  }
-  .row h3 {
+  .topics {
+    list-style: none;
     margin: 0;
-    font-size: 1rem;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+    column-gap: 2rem;
+    border-top: 1px solid var(--ink);
   }
-  .row p {
+  .topics li {
+    display: flex;
+    gap: 1rem;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--ink);
+  }
+  .nr {
+    font-weight: 600;
+  }
+  .topics .small {
+    color: var(--ink-soft);
+  }
+
+  .flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    font-weight: 600;
+    font-size: 1.125rem;
+    color: var(--ink);
+    margin-bottom: 1.75rem;
+  }
+  .flow span {
+    border: 2px solid var(--ink);
+    padding: 0.4rem 0.8rem;
+  }
+
+  .formats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+    border-top: 1px solid var(--ink);
+    border-left: 1px solid var(--ink);
+  }
+  .formats > div {
+    padding: 1.25rem;
+    border-right: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+  }
+  .formats h3 {
+    font-size: 1rem;
+    margin: 0;
+  }
+  .formats p {
     margin: 0;
   }
   .tid {
-    color: var(--pink);
-    font-size: 0.875rem;
-  }
-  @media (max-width: 44rem) {
-    .table .row {
-      grid-template-columns: 1fr auto;
-    }
-    .row p {
-      grid-column: 1 / -1;
-    }
+    color: var(--ink);
   }
   .note {
     margin-top: 1rem;
-    font-size: 0.875rem;
   }
 
-  .ascii-side {
-    padding: 2rem 1.5rem;
-    display: flex;
-    justify-content: center;
-    overflow-x: auto;
+  .dark {
+    background: var(--ink);
+    color: var(--paper);
+    border-top: 0;
   }
-  .ascii-side pre {
-    font-size: clamp(12px, 2.6vw, 16px);
+  .dark .label {
+    color: var(--lime);
   }
 
-  .contact {
-    padding: 2rem 1.5rem;
-    text-align: center;
+  .person {
+    border: var(--dots);
+    padding: 1.5rem;
   }
-  .contact p {
-    max-width: 52ch;
-    margin-inline: auto;
-  }
-  .mail {
-    font-size: 1.25rem;
+  .person .head {
+    display: block;
     font-weight: 600;
-    margin-top: 1.5rem;
+    font-size: 1.35rem;
+    margin-bottom: 0.5rem;
   }
-
-  footer {
+  .person h3 {
+    font-size: 1.375rem;
+    margin-bottom: 0.75rem;
+  }
+  .person a {
+    font-weight: 600;
+  }
+  .links {
     display: flex;
-    align-items: center;
-    gap: 1rem;
-    padding-top: 2rem;
-    padding-bottom: 3rem;
-    font-size: 0.8125rem;
-  }
-  footer p {
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
     margin: 0;
   }
-  .badge {
-    width: 88px;
-    height: 31px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 11px;
+  .contacts {
+    margin-top: 1.5rem;
+  }
+  .contact {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    border: var(--dots);
+    padding: 1.25rem 1.5rem;
+  }
+  .contact .head {
     font-weight: 600;
-    gap: 0.25em;
+    font-size: 1.2rem;
+  }
+  .contact a {
+    font-weight: 600;
+    overflow-wrap: anywhere;
   }
 </style>
-
-<script>
-  const $ = (id: string) => document.getElementById(id)!;
-  const box = $('hero');
-  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const pick = <T,>(xs: T[]) => xs[Math.floor(Math.random() * xs.length)];
-
-  // Varje djur: ögon som blinkar, en reaktion vid klick och en pratbubbla.
-  const critters = {
-    cat: {
-      eyes: $('eyes'), open: 'o.o', shut: '-.-', happy: '^.^',
-      bubble: $('meow'),
-      lines: ['mjau!', 'mjau!', 'mjau!', 'purr …'],
-      react() {},
-      reset() {},
-    },
-    mantis: {
-      eyes: $('m-eyes'), open: 'o_o', shut: '-_-', happy: '°_°',
-      bubble: $('m-say'),
-      lines: ['hmm.', 'det beror på.', '§ noterat.', 'enligt praxis …', '*ber om ordet*'],
-      react() { $('m-arms').textContent = '>|<'; },
-      reset() { $('m-arms').textContent = ')|('; },
-    },
-  };
-  type Who = keyof typeof critters;
-
-  if (!calm) {
-    for (const c of Object.values(critters)) {
-      const loop = () =>
-        setTimeout(() => {
-          if (c.eyes.textContent === c.open) {
-            c.eyes.textContent = c.shut;
-            setTimeout(() => (c.eyes.textContent = c.open), 160);
-          }
-          loop();
-        }, 2500 + Math.random() * 4500);
-      loop();
-    }
-  }
-
-  const timers: Partial<Record<Who, ReturnType<typeof setTimeout>>> = {};
-  function poke(who: Who) {
-    const c = critters[who];
-    c.eyes.textContent = c.happy;
-    c.react();
-    c.bubble.textContent = pick(c.lines);
-    c.bubble.classList.add('show');
-    clearTimeout(timers[who]);
-    timers[who] = setTimeout(() => {
-      c.eyes.textContent = c.open;
-      c.reset();
-      c.bubble.classList.remove('show');
-    }, 1400);
-  }
-
-  box.addEventListener('click', (e) => {
-    const who = (e.target as HTMLElement).closest<HTMLElement>('[data-who]')?.dataset.who as Who | undefined;
-    if (who) poke(who);
-    else (['mantis', 'cat'] as Who[]).forEach(poke);
-  });
-</script>

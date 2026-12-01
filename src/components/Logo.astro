@@ -1,0 +1,90 @@
+---
+// Huvudloggan: ordmärket i prickad ram. Bönsyrsan kikar in uppe till vänster,
+// katten ligger på nedre kanten. Klicka på dem, så säger de något.
+---
+
+<div class="logo" id="logo">
+  <button type="button" class="head mantis" data-who="mantis" aria-label="Bönsyrsan">\OO/</button>
+  <button type="button" class="head cat" data-who="cat" aria-label="Katten">(=^.^=)</button>
+  <span class="word pixel">MANTIS<br /><span class="red">×</span> GATO</span>
+  <span class="say say-mantis" id="say-mantis" aria-live="polite"></span>
+  <span class="say say-cat" id="say-cat" aria-live="polite"></span>
+</div>
+
+<style>
+  .logo {
+    position: relative;
+    display: inline-block;
+    border: var(--dots);
+    padding: 2rem 2.4rem;
+  }
+  .word {
+    display: block;
+    font-size: clamp(2.25rem, 5vw, 3.1rem);
+    line-height: 1.05;
+  }
+  .head {
+    position: absolute;
+    background: var(--paper);
+    border: 0;
+    padding: 0 0.5rem;
+    font-family: var(--mono);
+    font-weight: 600;
+    font-size: 1.35rem;
+    line-height: 1.4;
+    color: var(--ink);
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .mantis {
+    top: -1.05rem;
+    left: 1.2rem;
+  }
+  .cat {
+    bottom: -1.05rem;
+    right: 1.2rem;
+  }
+  .say {
+    position: absolute;
+    padding: 0.15rem 0.5rem;
+    border: var(--dash);
+    background: var(--paper);
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.2s;
+    pointer-events: none;
+  }
+  .say-mantis {
+    top: -2.9rem;
+    left: 0;
+  }
+  .say-cat {
+    bottom: -2.9rem;
+    right: 0;
+  }
+  .say.show {
+    opacity: 1;
+  }
+</style>
+
+<script>
+  const lines = {
+    mantis: ['hmm.', 'det beror på.', '§ noterat.', 'enligt praxis …', '*ber om ordet*'],
+    cat: ['mjau!', 'purr …', 'mjau?', 'har du läst villkoren?'],
+  };
+  const timers: Record<string, ReturnType<typeof setTimeout>> = {};
+  document.querySelectorAll<HTMLButtonElement>('#logo [data-who]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const who = btn.dataset.who as keyof typeof lines;
+      const bubble = document.getElementById(`say-${who}`)!;
+      const pool = lines[who];
+      bubble.textContent = pool[Math.floor(Math.random() * pool.length)];
+      bubble.classList.add('show');
+      clearTimeout(timers[who]);
+      timers[who] = setTimeout(() => bubble.classList.remove('show'), 1600);
+    });
+  });
+</script>

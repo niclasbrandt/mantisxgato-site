@@ -1,0 +1,38 @@
+---
+import Person from '../layouts/Person.astro';
+import { PEOPLE } from '../config';
+---
+
+<Person
+  namn="Helena Brandt"
+  roll="Jurist, rådgivare och föreläsare"
+  huvud="(=^.^=)"
+  bild="/img/helena.jpg"
+  alt="Porträtt av Helena Brandt"
+  email={PEOPLE.helena.email}
+  linkedin={PEOPLE.helena.linkedin}
+  annan={{ namn: 'Emma', href: '/emma' }}
+>
+  <p>
+    Helena Brandt är jurist, rådgivare och föreläsare med femton års erfarenhet i gränslandet mellan juridik, teknik och
+    affär. Hon hjälper organisationer att omsätta juridiska krav i praktiska vägval, så att ny teknik kan tas i bruk med
+    tydliga ramar, ansvar och handlingsutrymme.
+  </p>
+  <p>
+    Hennes karriär rör sig från domstol och advokatbyrå till tech och konsultverksamhet. Efter notarietjänstgöring vid
+    Varbergs tingsrätt och åren på Advokatfirman Morris gick hon till AI-bolaget Adway. Där byggde hon upp bolagets
+    juridik- och compliancefunktion och ledde en ISO 27001-certifiering, med ansvar som också omfattade IT-infrastruktur,
+    kontinuitet och licenser. På Fondia ledde hon sedan det svenska teamet för integritet och compliance. Idag driver hon
+    Hola Gato, med inriktning på kommersiell rätt, bolagsrätt, dataskydd, informationssäkerhet och AI.
+  </p>
+  <p>
+    Helena förenar juridiskt djup med förståelse för hur teknik och affär faktiskt fungerar. Hon ser styrning som
+    något som skapar förtroende och möjliggör utveckling, inte som en broms. Hon arbetar för att juridik ska vara
+    begriplig för dem som ska använda den, och skriver avtal, villkor och policyer för läsare som inte är jurister.
+  </p>
+  <p>
+    Idag är hon extern rådgivare åt startups, scaleups och tillväxtbolag i Sverige och internationellt. Hon hjälper dem
+    att införa AI på ett ansvarsfullt sätt, och stöttar dem i frågor om avtal, data, säkerhet och leverantörsberoenden.
+  </p>
+  <p>Helena föreläser även om AI och juridik, bland annat för Linnéuniversitetet och Business Region Göteborg.</p>
+</Person>

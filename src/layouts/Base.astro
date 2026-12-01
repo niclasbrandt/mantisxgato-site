@@ -3,6 +3,8 @@ import '@fontsource/ibm-plex-mono/latin-400.css';
 import '@fontsource/ibm-plex-mono/latin-600.css';
 import '@fontsource/ibm-plex-mono/latin-ext-400.css';
 import '@fontsource/ibm-plex-mono/latin-ext-600.css';
+import '@fontsource/silkscreen/latin-400.css';
+import '@fontsource/silkscreen/latin-ext-400.css';
 import '../styles/global.css';
 import { SITE } from '../config';
 
@@ -11,7 +13,7 @@ interface Props {
   description?: string;
 }
 const { title, description = SITE.description } = Astro.props;
-const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} – strategi, teknik, juridik`;
+const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} – föreläsningar om AI, värde och ansvar`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -24,7 +26,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#F7F2E4" />
+    <meta name="theme-color" content="#F5F3EC" />
     <meta name="color-scheme" content="light" />
     <meta name="format-detection" content="telephone=no" />
     <meta property="og:type" content="website" />

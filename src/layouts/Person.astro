@@ -1,0 +1,120 @@
+---
+// Mall för våra bio-sidor (/emma och /helena). Själva bion skrivs i respektive sida.
+import Base from './Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  namn: string;
+  roll: string;
+  huvud: string;
+  bild: string;
+  alt: string;
+  email: string;
+  linkedin: string;
+  annan: { namn: string; href: string };
+}
+const { namn, roll, huvud, bild, alt, email, linkedin, annan } = Astro.props;
+const fornamn = namn.split(' ')[0];
+---
+
+<Base title={namn} description={`${namn} – ${roll}`}>
+  <Header />
+
+  <main id="innehall" class="wrap page">
+    <p class="label"><a href="/#om">← tillbaka till om oss</a></p>
+
+    <div class="layout">
+      <figure class="photo">
+        <span class="head" aria-hidden="true">{huvud}</span>
+        <img src={bild} alt={alt} width="800" height="1000" loading="eager" decoding="async" />
+      </figure>
+
+      <div class="text">
+        <h1 class="pixel">{namn}</h1>
+        <p class="roll">{roll}</p>
+        <div class="bio">
+          <slot />
+        </div>
+        <p class="actions">
+          <a class="btn" href={`mailto:${email}`}>&gt; mejla {fornamn}<span class="cursor">_</span></a>
+          <a class="more" href={linkedin}>LinkedIn →</a>
+          <a class="more" href={annan.href}>möt {annan.namn} →</a>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</Base>
+
+<style>
+  .page {
+    padding-top: 2rem;
+    padding-bottom: clamp(3rem, 8vw, 6rem);
+  }
+  .label a {
+    color: var(--ink);
+  }
+  .layout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: clamp(2rem, 5vw, 4rem);
+    margin-top: 2.5rem;
+  }
+  .photo {
+    position: relative;
+    flex: 1 1 16rem;
+    max-width: 24rem;
+    margin: 0;
+    border: var(--dots);
+    padding: 0.75rem;
+  }
+  .photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    filter: grayscale(1);
+  }
+  .head {
+    position: absolute;
+    top: -1.05rem;
+    left: 1.2rem;
+    background: var(--paper);
+    padding: 0 0.5rem;
+    font-weight: 600;
+    font-size: 1.35rem;
+    line-height: 1.4;
+  }
+  .text {
+    flex: 999 1 26rem;
+    min-width: 0;
+    max-width: 44rem;
+  }
+  h1 {
+    font-size: clamp(1.75rem, 4vw, 3rem);
+    margin-bottom: 0.25rem;
+  }
+  .roll {
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 1.75rem;
+  }
+  .bio :global(p) {
+    font-size: 1.0625rem;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    margin-top: 2rem;
+  }
+  .more {
+    font-weight: 600;
+    padding: 0.75rem 0.25rem;
+  }
+</style>

@@ -1,8 +1,8 @@
 ---
-import { SITE } from '../config';
+import { PEOPLE } from '../config';
 ---
 
-<div class="term box" data-email={SITE.email}>
+<div class="term box" data-emma={PEOPLE.emma.email} data-helena={PEOPLE.helena.email}>
   <div class="bar" aria-hidden="true">
     <span>gato@mxg:~</span>
     <span class="dots"><span class="pink">●</span> ○ ○</span>
@@ -29,6 +29,13 @@ import { SITE } from '../config';
 </div>
 
 <style>
+  .term :global(.pink),
+  .term .pink {
+    color: var(--lime);
+  }
+  .term :global(a) {
+    color: var(--lime);
+  }
   .term {
     background: var(--ink);
     color: var(--paper);
@@ -63,7 +70,7 @@ import { SITE } from '../config';
     color: #b9b4a6;
   }
   .out :global(.pink) {
-    color: var(--pink);
+    color: var(--lime);
   }
   .out :global(a) {
     color: var(--paper);
@@ -87,14 +94,14 @@ import { SITE } from '../config';
     border-radius: 0;
     -webkit-appearance: none;
     appearance: none;
-    caret-color: var(--pink);
+    caret-color: var(--lime);
     padding: 0;
   }
   input:focus {
     outline: none;
   }
   .term:focus-within {
-    outline: 2px solid var(--pink);
+    outline: 2px solid var(--lime);
     outline-offset: 3px;
   }
   .hint {
@@ -111,7 +118,7 @@ import { SITE } from '../config';
   }
   kbd {
     font-family: var(--mono);
-    color: var(--pink);
+    color: var(--lime);
   }
 </style>
 
@@ -121,7 +128,8 @@ import { SITE } from '../config';
   const screen = root.querySelector<HTMLElement>('.screen')!;
   const form = root.querySelector<HTMLFormElement>('form')!;
   const input = root.querySelector<HTMLInputElement>('input')!;
-  const email = root.dataset.email ?? '';
+  const emma = root.dataset.emma ?? '';
+  const helena = root.dataset.helena ?? '';
 
   const esc = (s: string) =>
     s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
@@ -132,33 +140,35 @@ import { SITE } from '../config';
 
   const commands: Record<string, (args: string[]) => string | null> = {
     hjälp: () => `Tillgängliga kommandon:
-  <span class="pink">strategi</span>   vart ska vi, och varför?
-  <span class="pink">teknik</span>     vad går faktiskt att göra?
-  <span class="pink">juridik</span>    vad får vi göra?
-  <span class="pink">format</span>     föreläsning, workshop, moderering …
+  <span class="pink">frågor</span>     tre frågor vi tar med in i rummet
+  <span class="pink">ämnen</span>      åtta föreläsningsämnen
+  <span class="pink">format</span>     föreläsning, workshop, fördjupning …
   <span class="pink">boka</span>       hör av dig
   <span class="pink">vem</span>        vilka är vi?
+  <span class="pink">emma</span>       om Emma
+  <span class="pink">helena</span>     om Helena
   <span class="pink">ls</span>         lista sidans delar
   <span class="pink">mjau</span>       prata med katten
   <span class="pink">mantis</span>     prata med bönsyrsan
   <span class="pink">kakor</span>      finns det cookies?
   <span class="pink">datum</span>      vad är klockan?
   <span class="pink">rensa</span>      töm skärmen`,
-    strategi: () =>
-      `[01] strategi\nBeslut när tekniken rör sig snabbare än organisationen.\n> AI i ledningsgruppen\n> Digital strategi som går att genomföra\n> Risk som konkurrensfördel`,
-    teknik: () =>
-      `[02] teknik\nNy teknik förklarad utan säljsnack.\n> Generativ AI utan hype\n> Data som tillgång och belastning\n> Att bygga, köpa eller vänta`,
-    juridik: () =>
-      `[03] juridik\nJuridik som verktyg för att våga.\n> AI-förordningen i praktiken\n> GDPR och dataflöden\n> Avtal, ansvar och immaterialrätt`,
+    frågor: () =>
+      `[01] Vad förändras?\n[02] Vad är värt att göra?\n[03] Hur gör vi det möjligt?`,
+    ämnen: () =>
+      `01 När AI gör mer möjligt – vad är egentligen värt att göra?\n02 Bortom produktivitet – var skapas värdet nu?\n03 Vad får vi inte optimera bort?\n04 Fler svar, bättre beslut?\n05 Ramar som gör utveckling möjlig\n06 AI på egna villkor – kontroll och handlingsfrihet\n07 Ny teknik, gamla organisationer\n08 När AI börjar agera – vem har ansvaret?`,
     format: () =>
-      `Föreläsning   30–60 min\nWorkshop      2–4 h\nModerering    efter behov\nUtbildning    halv–heldag`,
+      `Grundföreläsning   45–60 min\nWorkshop           2–4 h\nFördjupning        halv- eller heldag\nModerering         efter behov`,
     boka: () =>
-      `Öppnar kontaktuppgifter …\n> <a href="mailto:${esc(email)}">${esc(email)}</a>\nBerätta om ert event, så återkommer vi.`,
-    vem: () => `En mantis och en katt.\nVi översätter mellan jurister, utvecklare och ledning.`,
-    ls: () => `perspektiv/  terminal/  format/  om-oss/  kontakt/`,
+      `Mejla någon av oss:\n> <a href="mailto:${esc(emma)}">${esc(emma)}</a>\n> <a href="mailto:${esc(helena)}">${esc(helena)}</a>\nBerätta om ert event, så återkommer vi.`,
+    vem: () => `En mantis och en katt.\n> <a href="/emma">Emma Ridderstad</a>  \\OO/\n> <a href="/helena">Helena Brandt</a>    (=^.^=)`,
+    emma: () => `Öppnar …\n> <a href="/emma">Emma Ridderstad</a>`,
+    helena: () => `Öppnar …\n> <a href="/helena">Helena Brandt</a>`,
+    ls: () => `fragor/  amnen/  effekt/  format/  terminal/  om/  kontakt/`,
     cd: (a) => {
       const map: Record<string, string> = {
-        perspektiv: 'perspektiv', terminal: 'terminal', format: 'format', 'om-oss': 'om', kontakt: 'kontakt',
+        fragor: 'fragor', frågor: 'fragor', amnen: 'amnen', ämnen: 'amnen', effekt: 'effekt', format: 'format',
+        terminal: 'terminal', om: 'om', 'om-oss': 'om', kontakt: 'kontakt',
       };
       const target = map[(a[0] ?? '').replace(/\/$/, '')];
       if (!target) return `cd: ${esc(a[0] ?? '')}: katalogen finns inte`;
@@ -189,7 +199,7 @@ import { SITE } from '../config';
     },
   };
   const alias: Record<string, string> = {
-    help: 'hjälp', hjalp: 'hjälp', '?': 'hjälp', clear: 'rensa', meow: 'mjau', kontakt: 'boka',
+    help: 'hjälp', hjalp: 'hjälp', fragor: 'frågor', amnen: 'ämnen', '?': 'hjälp', clear: 'rensa', meow: 'mjau', kontakt: 'boka',
     om: 'vem', cookies: 'kakor', date: 'datum', cls: 'rensa', mail: 'boka',
   };
   const names = [...Object.keys(commands), ...Object.keys(alias)];

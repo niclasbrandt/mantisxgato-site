@@ -1,11 +1,20 @@
+/* Varumärket: papper och bläck bär sidan, accenterna är kryddor.
+   Blått = klickbart. Lime = markering bakom text eller accent på svart.
+   Hallonrött = × och den viktigaste knappen. */
 :root {
-  --paper: #f7f2e4;
-  --ink: #141414;
-  --ink-soft: #2e2e2a;
-  --pink: #e0218a;
+  --paper: #f5f3ec;
+  --ink: #111111;
+  --ink-soft: #3a3a35;
+  --muted: #4a4a44;
+  --red: #d3173a;
+  --lime: #b8f200;
+  --link: #0000ee;
+  --pink: var(--red); /* gammalt namn, finns kvar så äldre komponenter fungerar */
   --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --pixel: 'Silkscreen', 'IBM Plex Mono', monospace;
   --dash: 1px dashed var(--ink);
-  --max: 68rem;
+  --dots: 3px dotted var(--ink);
+  --max: 75rem;
 }
 
 *,
@@ -32,23 +41,23 @@ body {
 }
 
 ::selection {
-  background: var(--pink);
-  color: var(--paper);
+  background: var(--lime);
+  color: var(--ink);
 }
 
 a {
-  color: inherit;
-  text-decoration-color: var(--pink);
-  text-decoration-thickness: 2px;
+  color: var(--link);
+  text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
 @media (hover: hover) {
   a:hover {
-    color: var(--pink);
+    text-decoration-thickness: 3px;
   }
 }
-a:focus-visible {
-  outline: 2px solid var(--pink);
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--link);
   outline-offset: 3px;
 }
 
@@ -56,8 +65,14 @@ h1,
 h2,
 h3 {
   font-weight: 600;
-  line-height: 1.25;
+  line-height: 1.2;
   margin: 0 0 0.75em;
+}
+
+.pixel {
+  font-family: var(--pixel);
+  font-weight: 400;
+  letter-spacing: 0.01em;
 }
 
 p {
@@ -65,14 +80,20 @@ p {
   color: var(--ink-soft);
 }
 
+.red,
 .pink {
-  color: var(--pink);
+  color: var(--red);
+}
+.mark {
+  background: var(--lime);
+  color: var(--ink);
+  padding: 0 0.25em;
 }
 
 .wrap {
   max-width: var(--max);
   margin: 0 auto;
-  padding: 0 1.25rem;
+  padding: 0 clamp(1.25rem, 5vw, 4rem);
 }
 
 .box {
@@ -81,12 +102,25 @@ p {
 }
 
 .label {
-  margin: 0 0 1rem;
-  font-size: 0.8125rem;
+  margin: 0 0 0.5rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0.75rem 1.4rem;
+  background: var(--red);
+  color: #fff;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink);
+  text-decoration: none;
+}
+@media (hover: hover) {
+  .btn:hover {
+    background: var(--ink);
+  }
 }
 
 .cursor {

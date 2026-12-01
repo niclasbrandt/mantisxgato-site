@@ -1,0 +1,32 @@
+---
+import { SITE } from '../config';
+---
+
+<footer>
+  <div class="wrap row">
+    <span class="heads" aria-hidden="true">\OO/ <span class="red">×</span> (=^.^=)</span>
+    <p>© {new Date().getFullYear()} {SITE.name} · Inga kakor här. Katten åt upp dem.</p>
+  </div>
+</footer>
+
+<style>
+  footer {
+    border-top: var(--dash);
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding-top: 1.75rem;
+    padding-bottom: 2rem;
+    font-size: 0.8125rem;
+  }
+  .heads {
+    font-weight: 600;
+  }
+  p {
+    margin: 0;
+  }
+</style>
