@@ -171,28 +171,39 @@ import { PEOPLE } from '../config';
         terminal: 'terminal', om: 'om', 'om-oss': 'om', kontakt: 'kontakt',
       };
       const target = map[(a[0] ?? '').replace(/\/$/, '')];
-      if (!target) return `cd: ${esc(a[0] ?? '')}: katalogen finns inte`;
+      if (!target) return 'Den delen finns inte. Skriv <span class="pink">ls</span>.';
       const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       document.getElementById(target)?.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
       return `→ ${target}/`;
     },
     mjau: () => {
-      const svar = ['Mjau.', 'Har du läst villkoren? Inte jag heller.', 'Purr … det beror på.', 'Jag är inte din jurist. Men jag är en katt.', 'Strategi: sov först, jaga sen.'];
+      const svar = [
+        'Mjau.',
+        'Jag har läst villkoren. Det är mitt jobb.',
+        'Det beror på. Men jag kan förklara på vad.',
+        'Purr … juridik kan faktiskt vara begriplig.',
+        'Ramar först, sedan kan vi springa fort.',
+        'Mjau. Det betyder ja, med vissa förbehåll.',
+      ];
       return cat(svar[Math.floor(Math.random() * svar.length)]);
     },
     mantis: () => {
-      const svar = ['Hmm. Det beror på.', 'Jag ber inte. Jag analyserar.', '§ noterat.', 'Tålamod är också en strategi.', 'Enligt praxis … ja, enligt praxis.'];
-      return `<b>  \\o_o/ </b>  ${svar[Math.floor(Math.random() * svar.length)]}
-<b>   )|(  </b>
-<b>   / \\  </b>`;
+      const svar = [
+        'Hmm. Vad vet vi, och vad tror vi bara?',
+        'Jag ber inte. Jag analyserar.',
+        'Om det här lyckas, vad går sönder då?',
+        'Tålamod är också en strategi.',
+        'Snabbare är inte samma sak som rätt riktning.',
+        'Jag har sett några teknikskiften. Det här är ett till.',
+      ];
+      return `<b>\\OO/</b>   ${svar[Math.floor(Math.random() * svar.length)]}`;
     },
-    kakor: () => 'Inga kakor här. Ingen spårning, ingen statistik, inget sparas. Katten åt upp dem.',
+    kakor: () => 'Inga kakor och ingen statistik här. Katten åt upp dem.',
     datum: () => new Date().toLocaleString('sv-SE'),
     whoami: () => 'besökare (obekräftad) – men vi gillar dig ändå',
     sudo: () => 'Åtkomst nekad. Behörighet kräver ett personuppgiftsbiträdesavtal.',
     rm: () => 'Nej. Den raderingen saknar rättslig grund.',
     exit: () => 'Det finns ingen utgång. Bara fler föreläsningar.',
-    echo: (a) => esc(a.join(' ')),
     rensa: () => {
       out.innerHTML = '';
       return null;
@@ -218,7 +229,7 @@ import { PEOPLE } from '../config';
     if (!raw) return;
     const name = raw.toLowerCase();
     const fn = commands[alias[name] ?? name];
-    const result = fn ? fn(args) : `kommando saknas: ${esc(raw)}. Skriv <span class="pink">hjälp</span>.`;
+    const result = fn ? fn(args) : 'Okänt kommando. Skriv <span class="pink">hjälp</span>.';
     if (result !== null) print(result);
   }
 
