@@ -1,0 +1,94 @@
+---
+// Emma och Helena sida vid sida, tills vi har en bild på oss tillsammans.
+// Samma idé som loggan: bönsyrsan kikar in uppifrån, katten ligger på nedre kanten.
+import { PEOPLE } from '../config';
+---
+
+<div class="duo">
+  <a class="person" href="/emma">
+    <span class="frame">
+      <span class="head top" aria-hidden="true">\OO/</span>
+      <img src="/img/emma.jpg" alt="Emma Ridderstad" width="800" height="1000" loading="eager" decoding="async" />
+    </span>
+    <span class="name">{PEOPLE.emma.namn}</span>
+  </a>
+
+  <span class="x red" aria-hidden="true">×</span>
+
+  <a class="person" href="/helena">
+    <span class="frame">
+      <span class="head bottom" aria-hidden="true">(=^.^=)</span>
+      <img src="/img/helena.jpg" alt="Helena Brandt" width="800" height="1000" loading="eager" decoding="async" />
+    </span>
+    <span class="name">{PEOPLE.helena.namn}</span>
+  </a>
+</div>
+
+<style>
+  .duo {
+    display: flex;
+    align-items: flex-start;
+    gap: clamp(0.5rem, 2vw, 1rem);
+    width: 100%;
+    max-width: 34rem;
+  }
+  .person {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .frame {
+    position: relative;
+    display: block;
+    border: var(--dots);
+    padding: 0.5rem;
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    filter: grayscale(1);
+  }
+  .head {
+    position: absolute;
+    background: var(--paper);
+    padding: 0 0.4rem;
+    font-weight: 600;
+    font-size: clamp(0.95rem, 2.4vw, 1.2rem);
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+  .top {
+    top: -0.95rem;
+    left: 0.8rem;
+  }
+  .bottom {
+    bottom: -0.95rem;
+    right: 0.8rem;
+  }
+  .name {
+    font-weight: 600;
+    font-size: 0.9375rem;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    color: var(--link);
+  }
+  .x {
+    align-self: center;
+    font-family: var(--pixel);
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    margin-bottom: 2.6rem;
+  }
+  @media (hover: hover) {
+    .person:hover .name {
+      text-decoration-thickness: 3px;
+    }
+  }
+</style>

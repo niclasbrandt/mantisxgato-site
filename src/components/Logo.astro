@@ -1,12 +1,40 @@
 ---
 // Huvudloggan: ordmärket i prickad ram. Bönsyrsan kikar in uppe till vänster,
 // katten ligger på nedre kanten. Klicka på dem, så säger de något.
+// Med foto={true} visas vår gemensamma bild i ramen. Då sitter katten ovanför
+// Helena (till vänster i bilden) och bönsyrsan ovanför Emma (till höger).
+interface Props {
+  foto?: boolean;
+}
+const { foto = false } = Astro.props;
 ---
 
-<div class="logo" id="logo">
+<div class:list={['logo', { foto }]} id="logo">
   <button type="button" class="head mantis" data-who="mantis" aria-label="Bönsyrsan">\OO/</button>
   <button type="button" class="head cat" data-who="cat" aria-label="Katten">(=^.^=)</button>
-  <span class="word pixel">MANTIS<br /><span class="red">×</span> GATO</span>
+  {
+    foto ? (
+      <>
+        <img
+          src="/img/emma-och-helena.webp"
+          alt="Helena Brandt och Emma Ridderstad"
+          width="1200"
+          height="800"
+          loading="eager"
+          decoding="async"
+        />
+        <span class="word pixel one-line">
+          MANTIS <span class="red">×</span> GATO
+        </span>
+      </>
+    ) : (
+      <span class="word pixel">
+        MANTIS
+        <br />
+        <span class="red">×</span> GATO
+      </span>
+    )
+  }
   <span class="say say-mantis" id="say-mantis" aria-live="polite"></span>
   <span class="say say-cat" id="say-cat" aria-live="polite"></span>
 </div>
@@ -67,6 +95,47 @@
   }
   .say.show {
     opacity: 1;
+  }
+
+  /* Fotovarianten: bilden i ramen, ordmärket på en rad under. */
+  .foto {
+    display: block;
+    width: 100%;
+    max-width: 32rem;
+    padding: 1.5rem 1.5rem 1.4rem;
+  }
+  .foto img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-bottom: var(--dash);
+  }
+  .foto .one-line {
+    padding-top: 1rem;
+    text-align: center;
+    font-size: clamp(1.75rem, 4.2vw, 2.5rem);
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .foto .cat {
+    top: -1.05rem;
+    bottom: auto;
+    left: 1.2rem;
+    right: auto;
+  }
+  .foto .mantis {
+    left: auto;
+    right: 1.2rem;
+  }
+  .foto .say-cat {
+    top: -2.9rem;
+    bottom: auto;
+    left: 0;
+    right: auto;
+  }
+  .foto .say-mantis {
+    left: auto;
+    right: 0;
   }
 </style>
 
